@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CATA Plug and Play Courses</title>
+<meta name="description" content="Public progress page for the CATA Post-Secondary Plug and Play courses: 28 C-ID agriculture courses, who is leading each, and how to get involved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:#ffffff;--ink:#1c241c;--mute:#5b665a;--line:#dfe4dc;--panel:#f4f6f1;--field:#ffffff;--ok:#2f7d32;--link:#1f5fbf;
+  --AB:#2f6fd6;--AS:#d23b3b;--PS:#3a9a4a;--EH:#d9a514;--MA:#7a4cc2;--DOC:#5b665a}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121612;--ink:#e9eee6;--mute:#a3ad9f;--line:#2c342b;--panel:#1a201a;--field:#161b16;--ok:#7cc47f;--link:#8db8ff;--DOC:#a3ad9f}}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--ok);outline-offset:2px;border-radius:4px}
+.band{padding:clamp(22px,3.2vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.eyebrow{font:600 14px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.lede{max-width:62ch;margin:14px 0 0;font-size:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.nums{display:flex;flex-wrap:wrap;gap:10px 32px}
+.num b{display:block;font:700 40px/1 "Barlow Semi Condensed",sans-serif}
+.num span{color:var(--mute);font-size:15px}
+.btn{font:600 16px Barlow,sans-serif;padding:11px 18px;border-radius:8px;border:1px solid var(--ok);background:var(--ok);color:var(--bg);text-decoration:none;min-height:46px;display:inline-flex;align-items:center;margin-top:18px}
+.plotfield{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}
+.row .name{font-weight:600;font-size:16px;line-height:1.2}
+.row .name small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.plots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.plot{height:56px;border-radius:6px;border:2px solid var(--c);background:var(--field);color:var(--ink);font:600 13px/1.1 Barlow,sans-serif;display:flex;align-items:flex-end;padding:5px 6px;position:relative;overflow:hidden;text-decoration:none}
+.plot::before{content:"";position:absolute;inset:auto 0 0 0;height:var(--h);background:var(--c);opacity:.85}
+.plot span{position:relative;background:var(--field);padding:0 3px;border-radius:3px}
+a.plot:hover{box-shadow:0 0 0 2px var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px;margin:16px 0 0;padding:0;list-style:none}
+.legend i{display:inline-block;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;vertical-align:-3px;margin-right:6px;background:linear-gradient(to top,var(--ink) var(--h),transparent var(--h));opacity:.75}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.group td{font:600 17px "Barlow Semi Condensed",sans-serif;background:var(--panel);border-left:4px solid var(--c);padding:8px 10px}
+td.code{white-space:nowrap;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 11px 2px 8px;font-size:14px;font-weight:500;white-space:nowrap}
+.pill i{width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2px;background:linear-gradient(to top,var(--ink) var(--h),transparent var(--h));opacity:.8}
+.open{color:var(--mute);font-style:italic}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.two p{margin:0 0 12px;max-width:60ch}
+.two ol{margin:0;padding-left:22px}.two li{margin-bottom:8px}
+.msg{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+footer{color:var(--mute);font-size:15px}
+@media(max-width:760px){
+  .top{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:6px}.plots{grid-template-columns:repeat(5,minmax(0,1fr))}.two{grid-template-columns:1fr}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  tbody tr.group{padding:0;border:0;margin-top:14px}
+  td{display:block;border:0;padding:2px 0}
+  tr.group td{padding:8px 10px}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <p class="eyebrow">CATA Post-Secondary Curriculum Committee</p>
+      <h1>CATA Plug and Play Courses</h1>
+      <p class="lede">California community college agriculture faculty are building ready-to-use Canvas course shells for the 28 agriculture C-ID courses, so a new or part-time instructor can start a class from a complete, aligned course instead of a blank one. This page shows where each course stands and who is leading it. The committee is still deciding which courses to build first and which can wait.</p>
+      <a class="btn" id="driveBtn" href="https://drive.google.com/drive/folders/1MPdTYqJgdbp0SgXQLgEIBtye_3HT7uE4">Open the project folder</a>
+    </div>
+    <div class="nums" id="nums" aria-live="polite"></div>
+  </div>
+</header>
+
+<main>
+  <section class="band" aria-labelledby="h-field">
+    <h2 id="h-field">Progress by pathway</h2>
+    <p class="msg" id="msg">Loading progress…</p>
+    <div class="plotfield" id="field"></div>
+    <ul class="legend" id="legend"></ul>
+  </section>
+
+  <section class="band" aria-labelledby="h-who">
+    <h2 id="h-who">Who is working on what</h2>
+    <table id="tbl" hidden>
+      <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Lead</th><th scope="col">Contact</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="band two">
+    <div>
+      <h2>About the project</h2>
+      <p>C-ID descriptors set the shared content for courses that transfer across California's community colleges. Plug and Play gathers what faculty already teach for each agriculture descriptor (syllabi, assignments, labs, slides) and turns it into a Canvas shell any college can import and adapt.</p>
+      <p>Each course moves through five steps: not started, collecting materials, building the shell, in review, and complete.</p>
+    </div>
+    <div>
+      <h2>How to get involved</h2>
+      <ol>
+        <li><a id="involveFolder" href="https://drive.google.com/drive/folders/1MPdTYqJgdbp0SgXQLgEIBtye_3HT7uE4">Open the project folder</a> and find a course you teach.</li>
+        <li>Fill in the <span id="surveyLink">Course Materials Survey</span> to share what you use.</li>
+        <li>Offer to lead a course marked "Open", or to review or pilot a shell. Reach out to a lead listed above or to the CATA Post-Secondary Curriculum Committee.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="band"><span id="updated"></span> California Agricultural Teachers' Association, Post-Secondary Division.</footer>
+
+<noscript><p class="band">This page needs JavaScript to show progress. You can still <a href="https://drive.google.com/drive/folders/1MPdTYqJgdbp0SgXQLgEIBtye_3HT7uE4">open the project folder</a>.</p></noscript>
+
+<script>
+(function(){
+"use strict";
+var STATUSES=["Not started","Collecting materials","Building shell","In review","Complete"];
+var FILL={"Not started":"0%","Collecting materials":"25%","Building shell":"50%","In review":"75%","Complete":"100%"};
+var AREAS=[["DOC","Project documents","Docs"],["AB","Ag Business","AG-AB"],["AS","Animal Science","AG-AS"],["PS","Plant Science","AG-PS"],["EH","Environmental Horticulture","AG-EH"],["MA","Ag Mechanics","AG-MA"]];
+var AREA_KEYS=AREAS.map(function(a){return a[0]});
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){u=String(u||"").trim();return /^https:\/\/[^\s"'<>]+$/.test(u)?u:""}
+function safeEmail(e){e=String(e||"").trim();return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(e)?e:""}
+function fill(s){return FILL[s]||"0%"}
+function status(s){return STATUSES.indexOf(s)>=0?s:"Not started"}
+function fmtDate(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||""));if(!m)return"";
+  return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}
+
+function render(data){
+  var items=(Array.isArray(data.items)?data.items:[]).filter(function(i){return i&&AREA_KEYS.indexOf(i.area)>=0});
+  var courses=items.filter(function(i){return i.kind==="course"});
+  var done=courses.filter(function(i){return status(i.status)==="Complete"}).length;
+  var moving=courses.filter(function(i){var s=status(i.status);return s!=="Complete"&&s!=="Not started"}).length;
+  var leads=courses.filter(function(i){return String(i.lead||"").trim()}).length;
+  $("nums").innerHTML=[[done+" of "+courses.length,"courses complete"],[moving,"under way"],[leads,"with a lead"]].map(function(n){
+    return '<div class="num"><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>'}).join("");
+
+  $("field").innerHTML=AREAS.map(function(a){
+    var list=items.filter(function(i){return i.area===a[0]});if(!list.length)return"";
+    var finished=list.filter(function(i){return status(i.status)==="Complete"}).length;
+    return '<div class="row"><div class="name">'+esc(a[1])+'<small>'+esc(a[2])+' · '+finished+' of '+list.length+' complete</small></div><div class="plots">'+
+      list.map(function(i){
+        var s=status(i.status),u=safeUrl(i.folder),label=a[0]==="DOC"?i.code:String(i.code||"").replace(/^AG-[A-Z]+ /,"");
+        var tip=esc(i.code+" "+i.title+": "+s),style='style="--c:var(--'+a[0]+');--h:'+fill(s)+'"';
+        return u?'<a class="plot" href="'+esc(u)+'" title="'+tip+'" aria-label="'+tip+'" '+style+'><span>'+esc(label)+'</span></a>'
+                :'<div class="plot" title="'+tip+'" '+style+'><span>'+esc(label)+'</span></div>';
+      }).join("")+'</div></div>';
+  }).join("");
+  $("legend").innerHTML=STATUSES.map(function(s){return '<li><i style="--h:'+fill(s)+'"></i>'+esc(s)+'</li>'}).join("");
+
+  $("rows").innerHTML=AREAS.map(function(a){
+    var list=items.filter(function(i){return i.area===a[0]});if(!list.length)return"";
+    return '<tr class="group" style="--c:var(--'+a[0]+')"><td colspan="5">'+esc(a[1])+'</td></tr>'+list.map(function(i){
+      var s=status(i.status),u=safeUrl(i.folder),lead=String(i.lead||"").trim(),em=safeEmail(i.email);
+      return '<tr style="--c:var(--'+a[0]+')">'+
+        '<td class="code"><span class="dot"></span>'+esc(i.code)+'</td>'+
+        '<td>'+(u?'<a href="'+esc(u)+'">'+esc(i.title)+'</a>':esc(i.title))+'</td>'+
+        '<td data-l="Status"><span class="pill"><i style="--h:'+fill(s)+'"></i>'+esc(s)+'</span></td>'+
+        '<td data-l="Lead">'+(lead?esc(lead):'<span class="open">Open, volunteers welcome</span>')+'</td>'+
+        '<td'+(em?' data-l="Contact"':'')+'>'+(em?'<a href="mailto:'+esc(em)+'">'+esc(em)+'</a>':'')+'</td></tr>';
+    }).join("");
+  }).join("");
+  $("tbl").hidden=false;
+
+  var drive=safeUrl(data.driveFolder);
+  if(drive){$("driveBtn").href=drive;$("involveFolder").href=drive}
+  var survey=items.filter(function(i){return i.code==="Survey"&&safeUrl(i.folder)})[0];
+  if(survey)$("surveyLink").innerHTML='<a href="'+esc(safeUrl(survey.folder))+'">Course Materials Survey</a>';
+  var when=fmtDate(data.updated);
+  $("updated").textContent=when?"Last updated "+when+".":"";
+  $("msg").hidden=true;
+}
+
+fetch("data/progress.json",{cache:"no-cache"})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(render)
+  .catch(function(){$("msg").textContent="Progress couldn't load just now. Please refresh, or open the project folder above."});
+})();
+</script>
+</body>
+</html>
