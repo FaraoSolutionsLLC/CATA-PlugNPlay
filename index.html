@@ -39,6 +39,9 @@ h2{font-size:clamp(25px,2.6vw,31px);margin-bottom:14px;color:var(--head);padding
 .num span{color:#cfd9e8;font-size:15px}
 .btn{font:700 16px Roboto,sans-serif;padding:11px 20px;border-radius:4px;background:var(--orange);color:#14233a;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;margin-top:18px}
 .btn:hover{background:#e58b53}
+.btns{display:flex;flex-wrap:wrap;gap:0 12px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.btn.ghost:hover{background:#fff;color:#14233a}
 .plotfield{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}
 .row .name{font-weight:700;font-size:16px;line-height:1.2}
@@ -82,7 +85,10 @@ footer{background:var(--blue-deep);color:#cfd9e8;font-size:15px;border-top:5px s
       <p class="eyebrow"><b>CATA</b><i></i>Post-Secondary Division<i></i>Curriculum Committee</p>
       <h1>CATA Plug and Play Courses</h1>
       <p class="lede">California community college agriculture faculty are building ready-to-use Canvas course shells for the 28 agriculture C-ID courses, so a new or part-time instructor can start a class from a complete, aligned course instead of a blank one. This page shows where each course stands and who is leading it. The committee is still deciding which courses to build first and which can wait.</p>
-      <a class="btn" id="driveBtn" href="https://drive.google.com/drive/folders/1MPdTYqJgdbp0SgXQLgEIBtye_3HT7uE4">Open the project folder</a>
+      <div class="btns">
+        <a class="btn" id="driveBtn" href="https://drive.google.com/drive/folders/1MPdTYqJgdbp0SgXQLgEIBtye_3HT7uE4">Open the project folder</a>
+        <a class="btn ghost" href="https://data-c-idsystem.org/descriptors/final">C-ID descriptors</a>
+      </div>
     </div>
     <div class="nums" id="nums" aria-live="polite"></div>
   </div>
